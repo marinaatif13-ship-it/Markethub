@@ -44,7 +44,7 @@ function Hero() {
           <div className="col-lg-6 text-center">
 
             <img
-              src="https://i.pinimg.com/1200x/08/f4/10/08f4107b32ffe07f13ce5cd47b89f72b.jpg w=800"
+              src="https://i.pinimg.com/1200x/08/f4/10/08f4107b32ffe07f13ce5cd47b89f72b.jpg"
               alt="Hero"
               className="img-fluid rounded-4 shadow"
             />
