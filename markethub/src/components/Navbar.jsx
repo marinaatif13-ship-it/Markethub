@@ -3,15 +3,15 @@ import { FaShoppingCart, FaHeart, FaUser, FaSearch } from "react-icons/fa";
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-light  bg-pink  shadow-sm sticky-top">
       <div className="container">
 
         {/* Logo */}
         <Link
-          className="navbar-brand fw-bold fs-2 text-primary"
+          className="navbar-brand fw-bold fs-2 text-primary text-uppercase text-pink-600"
           to="/"
         >
-          MarketHub
+          VELORIA
         </Link>
 
         {/* Mobile Button */}
@@ -37,7 +37,7 @@ function Navbar() {
               <input
                 className="form-control"
                 type="search"
-                placeholder="Search Digital Products..."
+                placeholder="Search perfume collactions..."
               />
 
             </div>
@@ -69,7 +69,7 @@ function Navbar() {
                 <FaShoppingCart size={20} />
 
                 <span
-                  className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-pink text-white"
                 >
                   0
                 </span>

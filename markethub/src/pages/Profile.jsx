@@ -131,7 +131,7 @@ function Profile() {
           )}
 
           <p className="text-muted">
-            Welcome To MarketHub
+            Welcome To veloria, your profile page.
           </p>
 
         </div>

@@ -8,19 +8,19 @@ import {
 
 function Footer() {
   return (
-    <footer className="bg-dark text-white pt-5 pb-3 mt-5">
+    <footer className="bg-black text-white pt-5 pb-3 mt-5">
       <div className="container">
 
         <div className="row">
 
           {/* Logo */}
           <div className="col-lg-4 mb-4">
-            <h3 className="fw-bold text-primary">MarketHub</h3>
+            <h3 className="fw-bold text-primary">VELORIA</h3>
 
             <p className="text-light mt-3">
-              Buy and Sell Digital Products Easily.
-              Discover premium templates, UI Kits,
-              logos, icons and much more.
+              Buy  Luxury Perfumes Easily.
+              Discover premium perfume collections,
+              fragrances, and much more.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ function Footer() {
                 href="#"
                 className="text-white"
               >
-                <FaGithub />
+                <FaX />
               </a>
 
             </div>
@@ -153,7 +153,7 @@ function Footer() {
         <div className="text-center">
 
           <p className="mb-0">
-            © 2026 MarketHub. All Rights Reserved.
+            © 2026 MARINA. All Rights Reserved.
           </p>
 
         </div>

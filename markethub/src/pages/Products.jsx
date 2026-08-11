@@ -4,11 +4,11 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 <Helmet>
 
-<title>Digital Products | MarketHub</title>
+<title>Luxury perfumes | VELORIA</title>
 
 <meta
 name="description"
-content="Explore premium digital products from top creators."/>
+content="Explore  luxury perfumes from top smells."/>
 
 </Helmet>
 

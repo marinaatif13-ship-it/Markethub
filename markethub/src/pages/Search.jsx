@@ -92,7 +92,7 @@ function Search() {
 
                 </div>
 
-                <div className="card-footer bg-white">
+                <div className="card-footer bg-pink">
 
                   <Link
                     to={`/product/${product._id}`}

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <section className="py-5 bg-light">
+    <section className="py-5 bg-black text-white" style={{ minHeight: "80vh" }}>
       <div className="container">
 
         <div className="row align-items-center">
@@ -12,11 +12,11 @@ function Hero() {
 
             <h1 className="display-3 fw-bold">
               VELORIA
-              <span className="text-primary"> Your Ultimate Destination for Premium Digital Products </span>
+              <span className="text-primary">  </span>
             </h1>
 
             <p className="lead my-4">
-              Discover a world of creativity and innovation at VELORIA, the premier marketplace for buying and selling high-quality digital products. From stunning templates to cutting-edge UI kits, our platform connects talented creators with eager buyers, making it easy to find the perfect digital solution for your needs. Join our vibrant community today and unlock endless possibilities for your projects!
+              Discover a world of creativity and innovation at VELORIA
             </p>
 
             <div className="d-flex gap-3">
