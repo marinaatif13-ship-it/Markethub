@@ -11,13 +11,12 @@ function Hero() {
           <div className="col-lg-6">
 
             <h1 className="display-3 fw-bold">
-              Buy & Sell
-              <span className="text-primary"> Digital Products</span>
+              VELORIA
+              <span className="text-primary"> Your Ultimate Destination for Premium Digital Products </span>
             </h1>
 
             <p className="lead my-4">
-              Discover premium UI Kits, Templates, Logos,
-              E-books, Icons, Mockups and much more.
+              Discover a world of creativity and innovation at VELORIA, the premier marketplace for buying and selling high-quality digital products. From stunning templates to cutting-edge UI kits, our platform connects talented creators with eager buyers, making it easy to find the perfect digital solution for your needs. Join our vibrant community today and unlock endless possibilities for your projects!
             </p>
 
             <div className="d-flex gap-3">
@@ -33,7 +32,7 @@ function Hero() {
                 to="/register"
                 className="btn btn-outline-dark btn-lg"
               >
-                Become Seller
+                View New Collections
               </Link>
 
             </div>
