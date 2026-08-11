@@ -76,12 +76,12 @@ function Footer() {
             <ul className="list-unstyled">
 
               <li>
-                <Link
-                  className="text-white text-decoration-none"
-                  to="/upload"
-                >
-                  Upload Product
+                <Link className="text-white text-decoration-none"
+         to="/upload-product">
+                                  Upload Product
+
                 </Link>
+                
               </li>
 
               <li>

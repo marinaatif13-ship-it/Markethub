@@ -21,27 +21,31 @@ function SellerDashboard() {
   }, []);
 
   // ==========================
-  // Get Seller Products
+  // Get Seller Products (المعدلة)
   // ==========================
   const getSellerProducts = async () => {
     try {
       setLoading(true);
 
-      const res = await axios.get(`${API}/api/products/seller`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      // الطلب المباشر من مسار المنتجات
+      const res = await axios.get(`${API}/api/products`, {
+        headers: { Authorization: `Bearer ${token}` },
       });
 
-      setProducts(res.data || []);
+      // التأكد من استلام مصفوفة
+      setProducts(Array.isArray(res.data) ? res.data : []);
     } catch (err) {
       console.log("Error loading seller products:", err);
 
       if (err.response?.status === 401 || err.response?.status === 403) {
         localStorage.removeItem("token");
+        alert("Session expired. Please login again.");
         navigate("/login");
       } else {
-        alert("Failed to load products. Please check if the server is running.");
+        alert(
+          err.response?.data?.message ||
+            "Failed to load products. Please check server."
+        );
       }
     } finally {
       setLoading(false);
@@ -65,20 +69,20 @@ function SellerDashboard() {
         },
       });
 
-      setProducts(products.filter((p) => p._id !== id));
+      setProducts(products.filter((p) => (p._id || p.id) !== id));
       alert("Product deleted successfully");
     } catch (err) {
       console.log("Delete error:", err);
-      alert("Delete Failed");
+      alert(err.response?.data?.message || "Delete Failed");
     }
   };
 
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div 
-          className="spinner-border" 
-          role="status" 
+        <div
+          className="spinner-border"
+          role="status"
           style={{ color: "#d63384" }}
         >
           <span className="visually-hidden">Loading...</span>
@@ -167,65 +171,68 @@ function SellerDashboard() {
                   </td>
                 </tr>
               ) : (
-                products.map((product) => (
-                  <tr key={product._id}>
-                    <td className="ps-3">
-                      <img
-                        src={
-                          product.image?.startsWith("http")
-                            ? product.image
-                            : `${API}${product.image || ""}`
-                        }
-                        alt={product.title}
-                        width="70"
-                        height="70"
-                        style={{
-                          objectFit: "cover",
-                          borderRadius: "8px",
-                        }}
-                        onError={(e) => {
-                          e.target.src =
-                            "https://via.placeholder.com/70?text=No+Image";
-                        }}
-                      />
-                    </td>
+                products.map((product) => {
+                  const pId = product._id || product.id;
+                  return (
+                    <tr key={pId}>
+                      <td className="ps-3">
+                        <img
+                          src={
+                            product.image?.startsWith("http")
+                              ? product.image
+                              : `${API}${product.image || ""}`
+                          }
+                          alt={product.title}
+                          width="70"
+                          height="70"
+                          style={{
+                            objectFit: "cover",
+                            borderRadius: "8px",
+                          }}
+                          onError={(e) => {
+                            e.target.src =
+                              "https://via.placeholder.com/70?text=No+Image";
+                          }}
+                        />
+                      </td>
 
-                    <td className="fw-semibold">{product.title}</td>
+                      <td className="fw-semibold">{product.title}</td>
 
-                    <td>
-                      <span className="badge bg-light text-dark border">
-                        {product.category}
-                      </span>
-                    </td>
+                      <td>
+                        <span className="badge bg-light text-dark border">
+                          {product.category}
+                        </span>
+                      </td>
 
-                    <td className="fw-bold" style={{ color: "#d63384" }}>
-                      ${product.price}
-                    </td>
+                      <td className="fw-bold" style={{ color: "#d63384" }}>
+                        ${product.price}
+                      </td>
 
-                    <td>
-                      <span className="text-warning me-1">★</span>
-                      {product.rating || 0}
-                    </td>
+                      <td>
+                        <span className="text-warning me-1">★</span>
+                        {product.rating || 0}
+                      </td>
 
-                    <td className="text-center">
-                      <Link
-                        to={`/edit-product/${product._id}`}
-                        className="btn btn-outline-warning btn-sm"
-                      >
-                        <FaEdit />
-                      </Link>
-                    </td>
+                      <td className="text-center">
+                        <Link
+                          to={`/edit-product/${pId}`}
+                          className="btn btn-outline-warning btn-sm"
+                        >
+                          <FaEdit />
+                        </Link>
+                      </td>
 
-                    <td className="text-center">
-                      <button
-                        className="btn btn-outline-danger btn-sm"
-                        onClick={() => deleteProduct(product._id)}
-                      >
-                        <FaTrash />
-                      </button>
-                    </td>
-                  </tr>
-                ))
+                      <td className="text-center">
+                        <button
+                          className="btn btn-outline-danger btn-sm"
+                          onClick={() => deleteProduct(pId)}
+                        >
+                          <FaTrash />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
