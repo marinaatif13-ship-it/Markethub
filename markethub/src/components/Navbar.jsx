@@ -3,12 +3,14 @@ import { FaShoppingCart, FaHeart, FaUser, FaSearch } from "react-icons/fa";
 
 function Navbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-light  bg-pink  shadow-sm sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top" 
+  style={{ backgroundColor: 'rgba(95, 14, 38, 0.67)', backdropFilter: 'blur(8px)' }}
+>
       <div className="container">
 
         {/* Logo */}
         <Link
-          className="navbar-brand fw-bold fs-2 text-primary text-uppercase text-pink-600"
+        class="navbar-brand fw-bold fs-2 text-black text-uppercase" href="/" data-discover="true"
           to="/"
         >
           VELORIA
@@ -30,7 +32,7 @@ function Navbar() {
           <form className="d-flex mx-auto w-50">
             <div className="input-group">
 
-              <span className="input-group-text bg-white">
+              <span className="input-group-text bg-pink-900  border-0">
                 <FaSearch />
               </span>
 

@@ -1,10 +1,10 @@
 const express = require("express");
-
 const router = express.Router();
 
 const auth = require("../middleware/authMiddleware");
 const upload = require("../middleware/uploads");
 
+// استيراد الـ Controllers مرة واحدة فقط
 const {
   getProducts,
   getProduct,
@@ -12,14 +12,23 @@ const {
   createProduct,
   updateProduct,
   deleteProduct,
+  searchProducts,
 } = require("../controllers/productController");
 
-// Public Routes
-router.get("/", getProducts);
+// ==========================================
+// 1. Search Route (لازم يكون فوق الـ /:id)
+// ==========================================
+router.get("/search", searchProducts);
 
+// ==========================================
+// 2. Public Routes
+// ==========================================
+router.get("/", getProducts);
 router.get("/:id", getProduct);
-router.get("/:id", getProduct);
-// Seller Routes
+
+// ==========================================
+// 3. Seller Protected Routes
+// ==========================================
 router.get("/seller", auth, getSellerProducts);
 
 router.post(
@@ -41,16 +50,5 @@ router.delete(
   auth,
   deleteProduct
 );
-router.get("/search", searchProducts);
-
-const {
-  getProducts,
-  getProduct,
-  getSellerProducts,
-  createProduct,
-  updateProduct,
-  deleteProduct,
-  searchProducts,
-} = require("../controllers/productController");
 
 module.exports = router;

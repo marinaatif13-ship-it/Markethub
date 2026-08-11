@@ -5,27 +5,27 @@ function Categories() {
     const categories = [
 
         {
-            title: "Logos",
+            title: "BLEU DE CHANEL",
             image:
-                "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600"
+                "https://i.pinimg.com/736x/49/8f/2d/498f2d79d97e4067f1c49e8c303adb32.jpg"
         },
 
         {
-            title: "UI Kits",
+            title: "VALENTINO VOCE VIVA",
             image:
-                "https://images.unsplash.com/photo-1559028012-481c04fa702d?w=600"
+                "https://i.pinimg.com/736x/9f/31/73/9f317341d86ca8dff66122cac664371a.jpg"
         },
 
         {
-            title: "Templates",
+            title: "DIOR SAUVAGE",
             image:
-                "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+                "https://i.pinimg.com/736x/16/32/ce/1632ce48900b37051783f73610045dd8.jpg"
         },
 
         {
-            title: "E-books",
+            title: "DELINA EXCLUSIVE",
             image:
-                "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600"
+                "https://i.pinimg.com/1200x/bd/65/30/bd65304bbbc336aa699248a3cd688dee.jpg"
         }
 
     ];
@@ -38,7 +38,7 @@ function Categories() {
 
                 <h2 className="text-center fw-bold mb-5">
 
-                    Browse Categories
+                    Explore Our Perfume Collections
 
                 </h2>
 

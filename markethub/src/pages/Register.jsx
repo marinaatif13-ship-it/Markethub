@@ -56,9 +56,9 @@ function Register() {
       <div className="row justify-content-center">
         <div className="col-md-6">
 
-          <div className="card shadow p-4">
+          <div className="card shadow p-4 border-0 rounded-4">
 
-            <h2 className="text-center mb-4">
+            <h2 className="text-center mb-4 fw-bold">
               Create Account
             </h2>
 
@@ -131,7 +131,8 @@ function Register() {
               </div>
 
               <button
-                className="btn btn-primary w-100"
+                className="btn text-white w-100"
+                style={{ backgroundColor: "#d63384" }}
                 type="submit"
               >
                 Register
@@ -141,7 +142,10 @@ function Register() {
 
             <p className="text-center mt-3">
               Already have an account?{" "}
-              <Link to="/login">
+              <Link
+                to="/login"
+                style={{ color: "#d63384", fontWeight: "bold" }}
+              >
                 Login
               </Link>
             </p>

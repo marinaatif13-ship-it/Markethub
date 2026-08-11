@@ -1,15 +1,16 @@
 const express = require("express");
-
 const router = express.Router();
-
 const auth = require("../middleware/authMiddleware");
+
+// ضيفي cancelOrder هنا مع باقي الدوال المستوردة
 const {
   createOrder,
-  getOrders,
+  getMyOrders,
+  getOrderById,
+  cancelOrder, // <--- تأكدي إن دي مكتوبة هنا!
 } = require("../controllers/orderController");
-router.put("/:id/cancel", auth, cancelOrder);
-router.post("/", auth, createOrder);
 
-router.get("/", auth, getOrders);
+// باقي الأكواد والـ Routes...
+router.put("/:id/cancel", auth, cancelOrder);
 
 module.exports = router;

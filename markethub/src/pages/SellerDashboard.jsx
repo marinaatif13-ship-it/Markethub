@@ -8,9 +8,7 @@ function SellerDashboard() {
   const [loading, setLoading] = useState(true);
 
   const navigate = useNavigate();
-
   const token = localStorage.getItem("token");
-
   const API = "http://localhost:5000";
 
   useEffect(() => {
@@ -25,29 +23,25 @@ function SellerDashboard() {
   // ==========================
   // Get Seller Products
   // ==========================
-
   const getSellerProducts = async () => {
     try {
       setLoading(true);
 
-      const res = await axios.get(
-        `${API}/api/products/seller`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const res = await axios.get(`${API}/api/products/seller`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-      setProducts(res.data);
+      setProducts(res.data || []);
     } catch (err) {
-      console.log(err);
+      console.log("Error loading seller products:", err);
 
-      if (err.response?.status === 401) {
+      if (err.response?.status === 401 || err.response?.status === 403) {
         localStorage.removeItem("token");
         navigate("/login");
       } else {
-        alert("Failed to load products");
+        alert("Failed to load products. Please check if the server is running.");
       }
     } finally {
       setLoading(false);
@@ -57,7 +51,6 @@ function SellerDashboard() {
   // ==========================
   // Delete Product
   // ==========================
-
   const deleteProduct = async (id) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this product?"
@@ -66,20 +59,16 @@ function SellerDashboard() {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(
-        `${API}/api/products/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await axios.delete(`${API}/api/products/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       setProducts(products.filter((p) => p._id !== id));
-
       alert("Product deleted successfully");
     } catch (err) {
-      console.log(err);
+      console.log("Delete error:", err);
       alert("Delete Failed");
     }
   };
@@ -87,201 +76,161 @@ function SellerDashboard() {
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <div className="spinner-border text-primary"></div>
+        <div 
+          className="spinner-border" 
+          role="status" 
+          style={{ color: "#d63384" }}
+        >
+          <span className="visually-hidden">Loading...</span>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="container py-5">
-
+      {/* Header Bar */}
       <div className="d-flex justify-content-between align-items-center mb-4">
-
-        <h2 className="fw-bold">
-          Seller Dashboard
-        </h2>
+        <h2 className="fw-bold">Seller Dashboard</h2>
 
         <Link
           to="/upload-product"
-          className="btn btn-primary"
+          className="btn text-white px-4 py-2"
+          style={{ backgroundColor: "#d63384" }}
         >
           <FaPlus className="me-2" />
           Upload Product
         </Link>
-
       </div>
 
-      {/* Statistics */}
-
+      {/* Statistics Cards */}
       <div className="row mb-5">
-
-        <div className="col-md-4">
-
-          <div className="card shadow text-center p-4">
-
-            <h5>Total Products</h5>
-
-            <h2 className="text-primary">
+        <div className="col-md-4 mb-3">
+          <div className="card shadow-sm border-0 text-center p-4 rounded-3">
+            <h5 className="text-muted mb-2">Total Products</h5>
+            <h2 className="fw-bold" style={{ color: "#d63384" }}>
               {products.length}
             </h2>
-
           </div>
-
         </div>
 
-        <div className="col-md-4">
-
-          <div className="card shadow text-center p-4">
-
-            <h5>Total Revenue</h5>
-
-            <h2 className="text-success">
-
+        <div className="col-md-4 mb-3">
+          <div className="card shadow-sm border-0 text-center p-4 rounded-3">
+            <h5 className="text-muted mb-2">Total Revenue Value</h5>
+            <h2 className="text-success fw-bold">
               $
-
-              {products.reduce(
-                (sum, product) =>
-                  sum + Number(product.price),
-                0
-              )}
-
+              {products
+                .reduce((sum, product) => sum + Number(product.price || 0), 0)
+                .toFixed(2)}
             </h2>
-
           </div>
-
         </div>
 
-        <div className="col-md-4">
-
-          <div className="card shadow text-center p-4">
-
-            <h5>Average Rating</h5>
-
-            <h2 className="text-warning">
-
+        <div className="col-md-4 mb-3">
+          <div className="card shadow-sm border-0 text-center p-4 rounded-3">
+            <h5 className="text-muted mb-2">Average Rating</h5>
+            <h2 className="text-warning fw-bold">
               {products.length
                 ? (
                     products.reduce(
-                      (sum, product) =>
-                        sum + (product.rating || 0),
+                      (sum, product) => sum + (Number(product.rating) || 0),
                       0
                     ) / products.length
                   ).toFixed(1)
                 : "0.0"}
-
             </h2>
-
           </div>
-
         </div>
-
       </div>
 
-      {/* Products */}
-
-      <div className="table-responsive">
-
-        <table className="table table-bordered align-middle">
-
-          <thead className="table-dark">
-
-            <tr>
-
-              <th>Image</th>
-              <th>Title</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Rating</th>
-              <th>Edit</th>
-              <th>Delete</th>
-
-            </tr>
-
-          </thead>
-
-          <tbody>
-
-            {products.length === 0 ? (
-
+      {/* Products Table */}
+      <div className="card shadow-sm border-0 rounded-3 overflow-hidden">
+        <div className="table-responsive">
+          <table className="table table-hover align-middle mb-0">
+            <thead style={{ backgroundColor: "#f8f9fa" }}>
               <tr>
-
-                <td colSpan="7" className="text-center py-5">
-
-                  No Products Found
-
-                </td>
-
+                <th className="py-3 ps-3">Image</th>
+                <th className="py-3">Title</th>
+                <th className="py-3">Category</th>
+                <th className="py-3">Price</th>
+                <th className="py-3">Rating</th>
+                <th className="py-3 text-center">Edit</th>
+                <th className="py-3 text-center">Delete</th>
               </tr>
+            </thead>
 
-            ) : (
-
-              products.map((product) => (
-
-                <tr key={product._id}>
-
-                  <td>
-
-                    <img
-                      src={
-                        product.image.startsWith("http")
-                          ? product.image
-                          : `${API}${product.image}`
-                      }
-                      alt={product.title}
-                      width="80"
-                      height="80"
-                      style={{
-                        objectFit: "cover",
-                        borderRadius: "8px",
-                      }}
-                    />
-
+            <tbody>
+              {products.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="text-center py-5 text-muted">
+                    No Products Found
                   </td>
-
-                  <td>{product.title}</td>
-
-                  <td>{product.category}</td>
-
-                  <td>${product.price}</td>
-
-                  <td>{product.rating || 0}</td>
-
-                  <td>
-
-                    <Link
-                      to={`/edit-product/${product._id}`}
-                      className="btn btn-warning"
-                    >
-                      <FaEdit />
-                    </Link>
-
-                  </td>
-
-                  <td>
-
-                    <button
-                      className="btn btn-danger"
-                      onClick={() =>
-                        deleteProduct(product._id)
-                      }
-                    >
-                      <FaTrash />
-                    </button>
-
-                  </td>
-
                 </tr>
+              ) : (
+                products.map((product) => (
+                  <tr key={product._id}>
+                    <td className="ps-3">
+                      <img
+                        src={
+                          product.image?.startsWith("http")
+                            ? product.image
+                            : `${API}${product.image || ""}`
+                        }
+                        alt={product.title}
+                        width="70"
+                        height="70"
+                        style={{
+                          objectFit: "cover",
+                          borderRadius: "8px",
+                        }}
+                        onError={(e) => {
+                          e.target.src =
+                            "https://via.placeholder.com/70?text=No+Image";
+                        }}
+                      />
+                    </td>
 
-              ))
+                    <td className="fw-semibold">{product.title}</td>
 
-            )}
+                    <td>
+                      <span className="badge bg-light text-dark border">
+                        {product.category}
+                      </span>
+                    </td>
 
-          </tbody>
+                    <td className="fw-bold" style={{ color: "#d63384" }}>
+                      ${product.price}
+                    </td>
 
-        </table>
+                    <td>
+                      <span className="text-warning me-1">★</span>
+                      {product.rating || 0}
+                    </td>
 
+                    <td className="text-center">
+                      <Link
+                        to={`/edit-product/${product._id}`}
+                        className="btn btn-outline-warning btn-sm"
+                      >
+                        <FaEdit />
+                      </Link>
+                    </td>
+
+                    <td className="text-center">
+                      <button
+                        className="btn btn-outline-danger btn-sm"
+                        onClick={() => deleteProduct(product._id)}
+                      >
+                        <FaTrash />
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
-
     </div>
   );
 }

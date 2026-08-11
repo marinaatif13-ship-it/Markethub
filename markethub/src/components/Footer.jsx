@@ -8,15 +8,14 @@ import {
 
 function Footer() {
   return (
-    <footer className="bg-black text-white pt-5 pb-3 mt-5">
+    <footer className="text-white pt-5 pb-3 mt-5" style={{ backgroundColor: '#af5884' }}>
       <div className="container">
 
         <div className="row">
 
           {/* Logo */}
           <div className="col-lg-4 mb-4">
-            <h3 className="fw-bold text-primary">VELORIA</h3>
-
+<h3 className="fw-bold" style={{ color: '#151414' }}>VELORIA</h3>
             <p className="text-light mt-3">
               Buy  Luxury Perfumes Easily.
               Discover premium perfume collections,
@@ -139,7 +138,7 @@ function Footer() {
                 href="#"
                 className="text-white"
               >
-                <FaX />
+                <FaGithub />
               </a>
 
             </div>

@@ -23,7 +23,8 @@ function Hero() {
 
               <Link
                 to="/products"
-                className="btn btn-primary btn-lg"
+                className="btn btn-lg text-white"
+style={{ backgroundColor: '#660834', borderColor: '#e83e8c' }}
               >
                 Explore Products
               </Link>
@@ -31,7 +32,8 @@ function Hero() {
               <Link
                 to="/register"
                 className="btn btn-outline-dark btn-lg"
-              >
+              style={{ backgroundColor: '#a44f77', borderColor: '#c1799be1' }}
+>
                 View New Collections
               </Link>
 

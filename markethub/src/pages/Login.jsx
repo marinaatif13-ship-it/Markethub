@@ -111,7 +111,8 @@ function Login() {
                 </div>
 
                 <button
-                  className="btn btn-primary w-100"
+                  className="btn text-white w-100"
+                  style={{ backgroundColor: "#d63384" }}
                   type="submit"
                 >
                   Login
@@ -123,7 +124,10 @@ function Login() {
 
                 <p>
                   Don't have an account?{" "}
-                  <Link to="/register">
+                  <Link
+                    to="/register"
+                    style={{ color: "#d63384", fontWeight: "bold" }}
+                  >
                     Register
                   </Link>
                 </p>
@@ -131,6 +135,7 @@ function Login() {
                 <Link
                   to="/"
                   className="text-decoration-none"
+                  style={{ color: "#d63384" }}
                 >
                   ← Back to Home
                 </Link>
