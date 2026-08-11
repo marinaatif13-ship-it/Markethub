@@ -7,19 +7,19 @@ function Home() {
   return (
     <>
       <Helmet>
-        <title>MarketHub | Buy & Sell Digital Products</title>
+        <title>VELORIA | Discover your type of VELORIA</title>
 
         <meta
           name="description"
-          content="MarketHub is the best marketplace to buy and sell digital products including templates, UI Kits, eBooks, graphics, logos and more."
+          content="VELORIA is the best Perfum shop to buy and choose your perfume from  including Floral, Citrus, Fruity, Woody and Oriental."
         />
 
         <meta
           name="keywords"
-          content="MarketHub, Digital Products, UI Kits, Templates, Graphics, Logos, Mockups, eBooks"
+          content="VELORIA, Dior perfumes, Arab Man perfum, Arab women perfume, Oud perfumes, Floral perfumes, Citrus perfumes, Fruity perfumes, Woody perfumes, Oriental perfumes"
         />
 
-        <meta property="og:title" content="MarketHub" />
+        <meta property="og:title" content="VELORIA" />
 
         <meta
           property="og:description"
